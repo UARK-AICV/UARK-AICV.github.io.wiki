@@ -1,12 +1,12 @@
 # SSH Configuration
-### 1. generate private and public keys
+## 1. generate private and public keys
 ```
 ssh-keygen
 ```
 
 `id_rsa` is the private key and `id_rsa.pub` is the public key.
 
-### 2. ssh config
+## 2. ssh config
 Open `~/.ssh/config` and add the Host lists like the following. All servers in the lab can be accessed via `turing` outside the campus network. Change the `[uark_name]`, `[server_name]`, and `[user_name]` accordingly. 
 
 ```
@@ -22,7 +22,7 @@ Host [server_name]
   ProxyCommand ssh turing -W %h:%p
 ```
 
-### 3. copy the public key to the remote server
+## 3. copy the public key to the remote server
 * Linux shell
 ```
 ssh-copy-id usr_name@host
