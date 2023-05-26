@@ -120,3 +120,37 @@ singularity run --bind $PWD:$PWD --bind: /data:/data \
 --nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ 
 python train.py
 ```
+
+# Copying Data to Server
+> DO NOT COPY THE DATA TO HOME DIRECTORY!
+> MAKE SURE YOU COPY TO THE ALLOCATED DATA DIR
+
+You can use `rsync` command to copy the data 
+```bash 
+rsync -av ./src [server1]:/dst
+```
+
+Following are the useful options.
+```bash 
+# Archive options
+-a, --archive    # archive (-rlptgoD)
+
+-r, --recursive
+-l, --links      # copy symlinks as links
+-p, --perms      # preserve permissions
+-t, --times      # preserve times
+-g, --group      # preserve group
+-o, --owner      # preserve owner
+-D               # same as --devices --specials
+
+# Transfer options
+-z, --compress
+-n, --dry-run
+    --partial   # allows resuming of aborted syncs
+    --bwlimit=RATE    # limit socket I/O bandwidth
+
+# Display options
+-v, --verbose
+-h, --human-readable
+-P, --progress  # same as --partial --progress
+```
