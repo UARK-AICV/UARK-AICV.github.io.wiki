@@ -127,7 +127,7 @@ python train.py
 
 You can use `rsync` command to copy the data 
 ```bash 
-rsync -av ./src [server1]:/dst
+rsync -av  --progress --partial --append ./src [server1]:/dst
 ```
 
 Following are the useful options.
