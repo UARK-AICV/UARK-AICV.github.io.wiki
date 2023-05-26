@@ -1,1 +1,1 @@
-Welcome to the UARK-AICV.github.io wiki!
+Welcome to the UARK AICV Lab's wiki!
