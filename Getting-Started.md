@@ -95,7 +95,7 @@ RUN pip install pyopenjtalk spleeter jupyter wandb
 ### 2. Build Docker Image
 Generate Docker image from Dockerfile:
 ```bash 
-docker build -t $REGISTRY_UNAME/$IMAGE_NAME -f /path/to/Dockerfile
+docker build -t $REGISTRY_UNAME/$IMAGE_NAME -f /dir_name/of/Dockerfile
 ```
 
 ### 3. Register the image on DockerHub
