@@ -116,7 +116,7 @@ cd $REPO_NAME
 
 Running scripts with docker file from singularity:
 ```bash 
-singularity run --bind $PWD:$PWD --bind: /data:/data \
+singularity run --bind $PWD:$PWD --bind /data:/data \
 --nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ 
 python train.py
 ```
