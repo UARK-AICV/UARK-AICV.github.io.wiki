@@ -1,3 +1,5 @@
-Welcome to the UARK AICV Lab's wiki!
+# Welcome to the UARK AICV Lab's wiki!
 
 If you are new, please refer to [Getting-Started](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Getting-Started).
+
+If you are a senior member who is trying to set up a new server, please refer to [Server-setup](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Server-setup)
