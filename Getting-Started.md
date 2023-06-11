@@ -39,45 +39,94 @@ type $env:USERPROFILE\.ssh\id_rsa.pub | ssh host "cat >> .ssh/authorized_keys"
 
 Create a `Dockerfile` for your project. Below is an example.
 
-```
-FROM nvcr.io/nvidia/pytorch:20.09-py3
-RUN apt-get update && apt-get upgrade -y && \
-    apt-get install -y --no-install-recommends \
+```Dockerfile
+# Specify the base image: you can explore docker hub.
+# For pytorch: https://hub.docker.com/r/pytorch/pytorch/tags
+FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-devel
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=US/Pacific
+
+# Install dependencies and command-line tools.
+RUN apt-get update && apt-get install -y \
     build-essential \
-    ca-certificates \
     cmake \
     curl \
-    git \
-    graphviz \
-    less \
-    libbz2-dev \
-    libffi-dev \
-    liblzma-dev \
-    libncurses5-dev \
-    libncursesw5-dev \
-    libreadline-dev \
-    libsqlite3-dev \
-    libssl-dev \
-    llvm \
-    make \
-    openssh-client \
-    python-openssl \
-    tk-dev \
-    tmux \
-    unzip \
-    vim \
+    g++ \
     wget \
-    xz-utils \
+    bzip2 \
+    git \
+    vim \
+    tmux \
+    htop \
+    git \
     zip \
-    zlib1g-dev \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    unzip \
+    ca-certificates \
+    libosmesa6-dev \
+    libgl1-mesa-glx \
+    libglfw3 \
+    patchelf \
+    libglu1-mesa \
+    libxext6 \
+    libxtst6 \
+    libxrender1 \
+    libxi6 \
+    libjpeg-dev \
+    libpng-dev \
+    libopenblas-dev \
+    libopencv-dev \
+    libyaml-dev \
+    libavformat-dev \
+    libavcodec-dev \
+    libswscale-dev \
+    libavutil-dev \
+    libavfilter-dev \
+    libavdevice-dev \
+    libswresample-dev \
+    less \
+    groff \
+    mpich \
+    ninja-build
 
-RUN pip install --upgrade pip setuptools
+# Then clean up apt-get cache.
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
-ENV HOME /root
-WORKDIR $HOME
-RUN pip install pyopenjtalk spleeter jupyter wandb
+# Install git lfs
+RUN curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | bash
+RUN apt-get install -y git-lfs
+RUN git lfs install
+
+# Set timezone
+RUN ln -sf /usr/share/zoneinfo/US/Pacific /etc/localtime
+
+# Set CUDA_ROOT
+RUN export CUDA_HOME="/usr/local/cuda"
+
+# Set the working directory.
+WORKDIR /workspace
+ENV HOME /workspace
+
+# Pip install python packages.
+RUN pip install \
+    timm \
+    opencv-python
+# Pip install from github.
+RUN pip install git+https://github.com/openai/CLIP.git
+# Pip install from local repository.
+# If you have a directory tree like below:
+# .
+# |─ docker
+# │   └── Dockerfile
+# └── third_party
+#     └── detectron2
+ADD third_party/detectron2 /workspace/third_party/detectron2
+# move to the directory and install it.
+WORKDIR /workspace/third_party/detectron2
+RUN pip install -e .
+
+# Set the working directory.
+WORKDIR /workspace
 ```
 
 | description                         | command       | example                                |
@@ -95,7 +144,12 @@ RUN pip install pyopenjtalk spleeter jupyter wandb
 ### 2. Build Docker Image
 Generate Docker image from Dockerfile:
 ```bash 
-docker build -t $REGISTRY_UNAME/$IMAGE_NAME -f /path/to/Dockerfile
+docker build -t $REGISTRY_UNAME/$IMAGE_NAME -f /path/to/Dockerfile .
+```
+
+Create a new container of an image, and execute it to verify it works.
+```bash
+docker run -it -v $PWD:/share --rm --name $CONTAINER_NAME $REGISTRY_UNAME/$IMAGE_NAME:$TAG
 ```
 
 ### 3. Register the image on DockerHub
@@ -107,6 +161,19 @@ You can push your image to the hub as:
 docker login && docker push $REGISTRY_UNAME/$IMAGE_NAME
 ```
 
+
+### 4. Managing Docker Images
+You can list all the images in your local machine by:
+```bash
+docker images
+```
+
+To save your machine space, you can remove the images that you do not need anymore:
+```bash
+docker rmi $IMAGE_ID
+```
+
+
 ## Using Singularity
 Setup your code with the GitHub repository:
 ```bash 
@@ -114,11 +181,25 @@ git clone $REMOTE_REPO
 cd $REPO_NAME
 ```
 
-Running scripts with docker file from singularity:
+Create a bash script (e.g. `setup_and_run.sh`) to run your code:
+```bash
+#!/bin/bash
+pip install --no-cache-dir -e . # install the code repository inside the container
+python train.py # run your code
+```
+
+Then, you can run it from singularity like below:
 ```bash 
-singularity run --bind $PWD:$PWD --bind /data:/data \
---nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ 
-python train.py
+singularity run --bind $PWD:$PWD \ # bind the current directory to the container's working directory
+--bind /data/your_datasets:$PWD/datasets \ # bind the data directory to the container's data directory
+--nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ # load the environment from docker image
+bash setup_and_run.sh # run the bash script
+```
+
+Other ways to use singularity:
+```bash
+# Interactive Shells
+singularity shell <Container-Name>
 ```
 
 # Copying Data to Server
