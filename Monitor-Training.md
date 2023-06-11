@@ -16,6 +16,9 @@ run = (
     if not wandb.run
     else wandb.run
 )
+
+# you can then log your stats by passing dict
+run.log(log_dict)
 ```
 
 `wandb.init()` takes arguments including:
