@@ -173,7 +173,6 @@ To save your machine space, you can remove the images that you do not need anymo
 docker rmi $IMAGE_ID
 ```
 
-
 ## Using Singularity
 Setup your code with the GitHub repository:
 ```bash 
@@ -200,6 +199,11 @@ Other ways to use singularity:
 ```bash
 # Interactive Shells
 singularity shell <Container-Name>
+```
+
+After you finish your training/evaluation, please clean your cache by:
+```bash
+singularity cache clean
 ```
 
 # Copying Data to Server
