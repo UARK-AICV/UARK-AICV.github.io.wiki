@@ -146,7 +146,7 @@ WORKDIR /workspace
 | Specify volume                       | VOLUME      | VOLUME /var/log/httpd                  |
 
 ### 2. Build Docker Image
-Generate Docker image from Dockerfile:
+Generate Docker image from Dockerfile (`$REGISTRY_UNAME` will be the [Docker Hub](https://hub.docker.com/) username):
 ```bash 
 docker build -t $REGISTRY_UNAME/$IMAGE_NAME -f /path/to/Dockerfile .
 ```
