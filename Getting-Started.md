@@ -34,10 +34,13 @@ type $env:USERPROFILE\.ssh\id_rsa.pub | ssh host "cat >> .ssh/authorized_keys"
 ```
 
 # Configure the Environment
-## Preparing Docker Image
+## Preparing Docker Image (**on local machine**)
 ### 1. Write a Dockerfile
 
 Create a `Dockerfile` for your project. Below is an example.
+
+<details>
+<summary>Click to view the example of Dockerfile</summary>
 
 ```Dockerfile
 # Specify the base image: you can explore docker hub.
@@ -128,6 +131,7 @@ RUN pip install -e .
 # Set the working directory.
 WORKDIR /workspace
 ```
+</details>
 
 | description                         | command       | example                                |
 |-------------------------------------|---------------|----------------------------------------|
@@ -173,7 +177,7 @@ To save your machine space, you can remove the images that you do not need anymo
 docker rmi $IMAGE_ID
 ```
 
-## Using Singularity
+## Using Singularity (**on server**)
 Setup your code with the GitHub repository:
 ```bash 
 git clone $REMOTE_REPO
@@ -194,6 +198,74 @@ singularity run --bind $PWD:$PWD \ # bind the current directory to the container
 --nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ # load the environment from docker image
 bash setup_and_run.sh # run the bash script
 ```
+
+Here is an example `train.sh` that you can modify to use for your own:
+
+<details>
+<summary>Click to view the sample script here</summary>
+
+```bash
+#!/bin/bash
+
+# Check if a config path is provided as an argument
+if [ $# -eq 0 ]; then
+  echo "[*] Error: No config path provided."
+  echo "[*] Usage: $0 <config_path> [options]: --bs 32"
+  exit 1
+fi
+
+# Extract the config path from the arguments
+config_path="$1"
+# Check if the config file exists
+if [ ! -f "$config_path" ]; then
+  echo "[*] Error: Config file not found: $config_path"
+  exit 1
+fi
+
+echo "Config Path: $config_path"
+
+# get the value of the CUDA_VISIBLE_DEVICES environment variable
+devices=$CUDA_VISIBLE_DEVICES
+# if CUDA_VISIBLE_DEVICES is not set, ask the user to set it
+if [ -z "$devices" ]; then
+    echo "[*] CUDA_VISIBLE_DEVICES is not set."
+    read -p "[*] Please enter a comma-separated list of GPU IDs to use (e.g., 0,1,2,3): " devices
+    export CUDA_VISIBLE_DEVICES=$devices
+fi
+
+# count the number of GPUs
+gpu_count=$(echo "$devices" | tr ',' '\n' | wc -l)
+echo "CUDA_VISIBLE_DEVICES: $CUDA_VISIBLE_DEVICES"
+echo "Number of GPUs: $gpu_count"
+
+data_dir=$DATADIR
+if [ -z "$data_dir" ]; then
+    echo "[*] DATADIR is not set."
+    read -p "[*] Please enter a path to datasets: " input
+    if [ -z "$input" ]; then
+      input=$PWD/datasets
+    fi
+    # mabe not secure
+    eval data_dir="$input"
+fi
+
+# Check if the dataset dir exists
+if [ ! -d "$data_dir" ]; then
+  echo "[*] Error: dataset dir not found: $data_dir"
+  exit 1
+fi
+
+echo "DATADIR: $data_dir"
+
+# run environmnet 
+singularity run -e --bind $PWD:$PWD \
+--bind $data_dir:$PWD/datasets \
+--nv docker://$REGISTRY_UNAME/$IMAGE_NAME:$TAG \ # change here!
+bash ./tools/setup_and_run.sh \
+--config-file $config_path \
+--num-gpus $gpu_count --amp --wandb "${@:2}"
+```
+</details>
 
 Other ways to use singularity:
 ```bash
