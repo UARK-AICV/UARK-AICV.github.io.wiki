@@ -1,0 +1,88 @@
+# Set up Azure Kinect on Ubuntu 20.04 and use it on Python
+
+## Configure Microsoft's Package Repository
+First, you'll need to configure Microsoft's Package Repository, following the instructions [here](https://learn.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software).
+
+## 1. Install Azure Kinect SDK
+Next, you'll need to install the Azure Kinect SDK. You can do this by running the following commands:
+
+```bash
+sudo apt install k4a-tools
+sudo apt install libk4a1.4-dev
+```
+If the above commands **fail**, you may follow the below steps to install the SDK.
+
+## 2. Install Azure Kinect SDK
+
+Refer to [issue:1263](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/1263#issuecomment-710698591)
+Even though OS is for Ubuntu 18.04, it works for Ubuntu 20.04 as well.
+
+Make sure to check the version[^1] of Azure Kinect SDK and Body Tracking SDK. 
+You can check an option of libk4abt<major>.<minor>-dev versions [here](https://learn.microsoft.com/en-us/azure/kinect-dk/body-sdk-download)
+And also libk4a<major>.<minor>-dev [here](https://learn.microsoft.com/en-us/azure/kinect-dk/sensor-sdk-download).
+
+```bash
+$k4aVERSION=1.4.1
+$ curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+$ sudo apt-add-repository https://packages.microsoft.com/ubuntu/18.04/prod
+$ curl -sSL https://packages.microsoft.com/config/ubuntu/18.04/prod.list | sudo tee /etc/apt/sources.list.d/microsoft-prod.list
+$ curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+$ sudo apt-get update
+$ sudo apt install libk4a{$k4aVERSION}-dev
+# $ sudo apt install libk4abt{$BodyTranckVERSION}-dev # you may not need this
+$ sudo apt install k4a-tools=$k4aVERSION
+```
+
+
+
+### Tesk Azure Kinect SDK
+```bash
+sudo k4aviewer
+```
+
+## Linux Device Setup
+To use Azure Kinect without sudo, you'll need to set up a udev rule. You can follow this [page](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/blob/develop/docs/usage.md#linux-device-setup) or do this by running the following command:
+
+```bash
+sudo mkdir -p '/etc/udev/rules.d/'
+wget -P '/etc/udev/rules.d/' https://github.com/microsoft/Azure-Kinect-Sensor-SDK/blob/develop/scripts/99-k4a.rules
+```
+Then, **reattach** Azure Kinect devices if attached during this process.
+
+Hopefully, you should be able to run the following command without sudo:
+
+```bash
+k4aviewer
+```
+
+## Install [pyKinectAzure](https://github.com/ibaiGorordo/pyKinectAzure)
+
+This is a Python wrapper for Azure Kinect SDK. You should be able to just follow the instructions on the GitHub page, but I'll repeat them here for convenience.
+
+You have two options to install pyKinectAzure.
+1. Simple ( if no need to change the source code)
+
+```bash
+pip install pykinect_azure
+```
+
+2. Advanced ( if you want to change the source code)
+
+```bash
+mkdir -p $YOUR_WORK_REPO/third_party
+cd $YOUR_WORK_REPO/third_party
+git clone https://github.com/ibaiGorordo/pyKinectAzure.git
+cd pyKinectAzure
+pip install -e .
+```
+### Test pyKinectAzure
+[pyKinectAzure](https://github.com/ibaiGorordo/pyKinectAzure/blob/master/examples/exampleColorImage.py) has banch of exsamples. You can run them to test the installation.
+
+```bash
+python exsamples/exampleColorImage.py
+```
+
+---
+[^1]: My version is 1.4.1 and 1.1 for SDK and Body Tracking SDK respectively.
+
+If you have any questions or find errors, please let me know. Thanks.
