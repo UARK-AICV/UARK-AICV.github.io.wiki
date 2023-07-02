@@ -7,4 +7,4 @@ If you are a senior member who is trying to set up a new server, please refer to
 ## Recent Update
 ### July 2, 2023 (Taisei)
 
-- Added documentation for Azure Kinect SDK and pyKinect. 
+- Added [documentation](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Azure-Kinect) for Azure Kinect SDK and pyKinect. 
