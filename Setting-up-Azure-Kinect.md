@@ -3,7 +3,7 @@
 ## Configure Microsoft's Package Repository
 First, you'll need to configure Microsoft's Package Repository, following the instructions [here](https://learn.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software).
 
-## 1. Install Azure Kinect SDK
+## Install Azure Kinect SDK (Option 1)
 Next, you'll need to install the Azure Kinect SDK. You can do this by running the following commands:
 
 ```bash
@@ -12,7 +12,7 @@ sudo apt install libk4a1.4-dev
 ```
 If the above commands **fail**, you may follow the below steps to install the SDK.
 
-## 2. Install Azure Kinect SDK
+## Install Azure Kinect SDK (Option 2)
 
 Refer to [issue:1263](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/1263#issuecomment-710698591)
 Even though OS is for Ubuntu 18.04, it works for Ubuntu 20.04 as well.
