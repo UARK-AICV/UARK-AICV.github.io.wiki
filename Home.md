@@ -5,10 +5,16 @@ If you are new, please refer to [Getting-Started](https://github.com/UARK-AICV/U
 If you are a senior member who is trying to set up a new server, please refer to [Server-setup](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Server-setup)
 
 ## Recent Update
-### July 2, 2023 (Taisei)
 
-- Added [documentation](Azure-Kinect) for Azure Kinect SDK and pyKinect. 
+### July 18, 2023 (Taise)
+
+- Updated [Storage](Storage)
 
 ### June 29, 2023 (Kashu)
 
 - Updated [Getting-Started](Getting-Started)
+
+### July 2, 2023 (Taisei)
+
+- Added [documentation](Azure-Kinect) for Azure Kinect SDK and pyKinect. 
+
