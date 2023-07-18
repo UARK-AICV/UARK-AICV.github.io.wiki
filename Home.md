@@ -8,7 +8,7 @@ If you are a senior member who is trying to set up a new server, please refer to
 
 ### July 18, 2023 (Taise)
 
-- Updated [Storage](Storage)
+- Add how to add large SSD in [Storage](Storage)
 
 ### June 29, 2023 (Kashu)
 
