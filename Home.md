@@ -10,11 +10,11 @@ If you are a senior member who is trying to set up a new server, please refer to
 
 - Add how to add large SSD in [Storage](Storage)
 
-### June 29, 2023 (Kashu)
-
-- Updated [Getting-Started](Getting-Started)
-
 ### July 2, 2023 (Taisei)
 
 - Added [documentation](Azure-Kinect) for Azure Kinect SDK and pyKinect. 
+
+### June 29, 2023 (Kashu)
+
+- Updated [Getting-Started](Getting-Started)
 
