@@ -9,7 +9,8 @@ sudo apt-get update && sudo apt-get install -y \
     libgpgme11-dev \
     squashfs-tools \
     libseccomp-dev \
-    pkg-config
+    pkg-config \
+    libglib2.0-dev
 ```
 
 ### Install Go
