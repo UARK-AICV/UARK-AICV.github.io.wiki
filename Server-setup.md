@@ -30,10 +30,10 @@ echo 'export GOPATH=${HOME}/go' >> ~/.bashrc && \
 Install Singularity from one of [Release](https://github.com/sylabs/singularity/releases)
 
 ```bash
-export VERSION=3.10.0 && # adjust this as necessary \
+export VERSION=3.11.4 && # adjust this as necessary \
     mkdir -p $GOPATH/src/github.com/sylabs && \
     cd $GOPATH/src/github.com/sylabs && \
-    wget https://github.com/sylabs/singularity/releases/download/v${VERSION}/singularity-${VERSION}.tar.gz && \
+    wget https://github.com/sylabs/singularity/releases/download/v${VERSION}/singularity-ce-${VERSION}.tar.gz && \
     tar -xzf singularity-${VERSION}.tar.gz && \
     cd ./singularity && \
     ./mconfig
