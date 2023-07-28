@@ -35,7 +35,7 @@ export VERSION=3.11.4 && # adjust this as necessary \
     cd $GOPATH/src/github.com/sylabs && \
     wget https://github.com/sylabs/singularity/releases/download/v${VERSION}/singularity-ce-${VERSION}.tar.gz && \
     tar -xzf singularity-ce-${VERSION}.tar.gz && \
-    cd ./singularity && \
+    cd ./singularity-ce-${VERSION} && \
     ./mconfig
 ```
 By default Singularity will be installed in the `/usr/local` directory hierarchy. 
