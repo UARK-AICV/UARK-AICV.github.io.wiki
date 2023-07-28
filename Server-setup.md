@@ -39,6 +39,10 @@ export VERSION=3.11.4 && # adjust this as necessary \
     cd ./singularity-ce-${VERSION} && \
     ./mconfig
 ```
+
+```
+cd builddir && make
+```
 By default Singularity will be installed in the `/usr/local` directory hierarchy. 
 
 To enjoy bash completion with Singularity commands and options, source the bash completion file like so. Add this command to your ~/.bashrc file so that bash completion continues to work in new shells.
