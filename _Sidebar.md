@@ -1,7 +1,7 @@
 ## Server
 
-[tutorial](Getting-Started)
+### [tutorial](Getting-Started)
 
 ## Cameras
 
-[Azure-Kinect](Azure-Kinect) 
+### [Azure-Kinect](Azure-Kinect) 
