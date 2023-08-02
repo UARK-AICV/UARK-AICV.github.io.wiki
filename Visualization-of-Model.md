@@ -29,7 +29,7 @@ input_tensor = preprocess_image(image,mean=[0.485, 0.456, 0.406], std=[0.229, 0.
 
 # Define a model and load weights (wrap the model if the output is not a tensor)
 model = deeplabv3_resnet50(pretrained=True, progress=False)
-model = SegmentationModelOutputWrapper(model)
+model = ModelOutputWrapper(model)
 model = model.eval()
 
 class SemanticSegmentationTarget:
