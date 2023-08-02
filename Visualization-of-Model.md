@@ -21,6 +21,7 @@ The following annotated example shows Class Activation Maps for semantic segment
 from pytorch_grad_cam import GradCAM, HiResCAM, ScoreCAM, GradCAMPlusPlus, AblationCAM, XGradCAM, EigenCAM, FullGrad
 from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from torchvision.models.segmentation import deeplabv3_resnet50
+from pytorch_grad_cam.utils.image import show_cam_on_image, preprocess_image
 
 # Prepare the input image (can be batch of images)
 image = np.asarray(Image.open(IMAGE_PATH)) / 255
