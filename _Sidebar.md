@@ -1,6 +1,6 @@
 ## Server
 
-- [tutorial](Getting-Started)
+- [tutorial/setup](Getting-Started)
 
 ## Cameras
 
