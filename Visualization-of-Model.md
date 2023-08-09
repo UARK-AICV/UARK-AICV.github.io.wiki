@@ -44,8 +44,9 @@ class SemanticSegmentationTarget:
 
 # Specify which layer to visualize
 target_layers = [model.model.backbone.layer4]
-CLASS_IDX = ...
-SEG_MASK = ...
+CLASS_IDX = ... # index of the class
+SEG_MASK = ... # pred mask for the class (np.float32(pred_mask.argmax(axis=0) == class))
+
 targets = [SemanticSegmentationTarget(CLASS_IDX, SEG_MASK)]
 
 # Construct the CAM object once, and then re-use it on many images:
