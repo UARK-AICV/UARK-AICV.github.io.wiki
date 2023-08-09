@@ -1,5 +1,6 @@
 ## Docker
 
+- [prepare image](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Getting-Started#preparing-docker-image-on-local-machine)
 - [docker help](Docker-Help)
 
 ## Server
