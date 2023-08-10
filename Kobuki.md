@@ -43,7 +43,7 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{seria
 # SUBSYSTEM=="tty", ATTRS{address}=="00:00:00:41:48:22", MODE:="0666", GROUP:="dialout", SYMLINK+="kobuki"
 ```
 
-Then 
+Then, you can connect the robot via USB and run the following. You’ll find your Kobuki appear at `/dev/kobuki` as soon as you connect and turn on the robot. 
 ```bash
 sudo service udev reload
 sudo service udev restart
