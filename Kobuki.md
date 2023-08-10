@@ -10,6 +10,8 @@ You can find the connector on the bottom side of the robot.
 ## Setup
 
 ### Software Installation 
+> for setting up on Raspberry Pi, follow this [setup](https://kobuki.readthedocs.io/en/devel/software.html)
+
 ```bash 
 mkdir kobuki && cd kobuki
 mkdir src && cd src
