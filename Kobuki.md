@@ -3,6 +3,36 @@
 ## Setup
 Provide 14.4 V, 2.3 A to boot
 
+```bash 
+mkdir kobuki && cd kobuki
+mkdir src && cd src
+
+# Build tools
+git clone --branch foxy https://github.com/ament/ament_cmake.git
+git clone --branch foxy https://github.com/ros2/ament_cmake_ros.git
+git clone --branch foxy https://github.com/ament/ament_lint.git
+git clone --branch foxy https://github.com/ament/ament_package.git
+
+# Kobuki dependencies
+git clone -b 3.3 https://gitlab.com/libeigen/eigen.git
+git clone -b release/1.2.x https://github.com/stonier/sophus.git
+git clone -b release/1.0.x https://github.com/stonier/ecl_tools.git
+git clone -b release/1.1.x https://github.com/stonier/ecl_lite.git
+git clone -b release/1.2.x https://github.com/stonier/ecl_core.git
+
+# Kobuki
+git clone -b release/1.3.x https://github.com/kobuki-base/kobuki_core.git
+```
+
+```bash 
+conda create -n kobuki python==3.8
+conda activate kobuki
+pip install wheel setuptools vcstool colcon-common-extensions
+
+colcon build --merge-install --cmake-args -DBUILD_TESTING=OFF
+```
+
+The resulting headers, libraries and resources can be found under `./install`.
 
 ## Reference
 1. [Devel Doc](https://kobuki.readthedocs.io/en/devel/index.html)
