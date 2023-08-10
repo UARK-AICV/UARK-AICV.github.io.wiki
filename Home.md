@@ -8,7 +8,7 @@ If you are a senior member who is trying to set up a new server, please refer to
 **Aug 9, 2023 (Kashu)**
 - Added Kobuki Setup and Operation [here](Kobuki)
 
-**Jul 18, 2023 (Taise)**
+**Jul 18, 2023 (Taisei)**
 - Add how to add large SSD in [Storage](Storage)
 
 **Jul 2, 2023 (Taisei)**
