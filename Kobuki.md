@@ -1,8 +1,15 @@
 # Kobuki
 
-## Setup
-Provide 14.4 V, 2.3 A to boot
+### Power Unit Setting
 
+You can find the connector on the bottom side of the robot.
+| voltage | current | 
+| --- | --- | 
+| 14.4 V| 2.3 A|
+
+## Setup
+
+### Software Installation 
 ```bash 
 mkdir kobuki && cd kobuki
 mkdir src && cd src
@@ -47,6 +54,20 @@ Then, you can connect the robot via USB and run the following. You’ll find you
 ```bash
 sudo service udev reload
 sudo service udev restart
+```
+
+### Checking the Version Info
+```bash 
+source ./install/setup.bash
+kobuki-version-info
+```
+
+## Operation
+### Test Drive from Keyboard
+```
+source ./install/setup.bash
+# take kobuki for a test drive
+kobuki-simple-keyop
 ```
 
 ## Reference
