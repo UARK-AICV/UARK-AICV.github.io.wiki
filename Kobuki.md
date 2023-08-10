@@ -65,7 +65,6 @@ source ./install/setup.bash
 kobuki-version-info
 ```
 
-## Operation
 ### Test Drive from Keyboard
 
 ```bash
@@ -73,6 +72,10 @@ source ./install/setup.bash
 # take kobuki for a test drive
 kobuki-simple-keyop
 ```
+
+## Operation
+Put battery or provide 14.4 V, 2.3 A to the robot. Then turn on by the side switch. 
+
 
 ## Reference
 1. [Devel Doc](https://kobuki.readthedocs.io/en/devel/index.html)
