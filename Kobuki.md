@@ -34,6 +34,21 @@ colcon build --merge-install --cmake-args -DBUILD_TESTING=OFF
 
 The resulting headers, libraries and resources can be found under `./install`.
 
+Add following to `/etc/udev/rules.d` as `60-kobuki.rules` (`sudo cp 60-kobuki.rules /etc/udev/rules.d`)
+```bash
+# On precise, for some reason, USER and GROUP are getting ignored.
+# So setting mode = 0666 for now.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="kobuki*", ATTR{device/latency_timer}="1", MODE:="0666", GROUP:="dialout", SYMLINK+="kobuki"
+# Bluetooth module (currently not supported and may have problems)
+# SUBSYSTEM=="tty", ATTRS{address}=="00:00:00:41:48:22", MODE:="0666", GROUP:="dialout", SYMLINK+="kobuki"
+```
+
+Then 
+```bash
+sudo service udev reload
+sudo service udev restart
+```
+
 ## Reference
 1. [Devel Doc](https://kobuki.readthedocs.io/en/devel/index.html)
 1. [User Guide](https://github.com/UARK-AICV/UARK-AICV.github.io/blob/main/documents/Kobuki%20-%20User%20Guide-1.pdf)
