@@ -59,6 +59,7 @@ sudo service udev restart
 ```
 
 ### Checking the Version Info
+
 ```bash 
 source ./install/setup.bash
 kobuki-version-info
@@ -66,7 +67,8 @@ kobuki-version-info
 
 ## Operation
 ### Test Drive from Keyboard
-```
+
+```bash
 source ./install/setup.bash
 # take kobuki for a test drive
 kobuki-simple-keyop
