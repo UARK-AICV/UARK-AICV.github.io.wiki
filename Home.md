@@ -9,7 +9,7 @@ If you are a senior member who is trying to set up a new server, please refer to
 - Added Kobuki Setup and Operation [here](Kobuki)
 
 **Jul 18, 2023 (Taisei)**
-- Add how to add large SSD in [Storage](Storage)
+- Added how to add large SSD in [Storage](Storage)
 
 **Jul 2, 2023 (Taisei)**
 - Added [documentation](Azure-Kinect) for Azure Kinect SDK and pyKinect. 
