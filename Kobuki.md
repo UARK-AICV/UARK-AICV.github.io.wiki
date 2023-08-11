@@ -1,5 +1,8 @@
 # Kobuki
 
+<img src="https://github.com/UARK-AICV/UARK-AICV.github.io/assets/39104615/29938ce9-b987-4f37-84e8-cfbd70afa429" width="300">
+
+
 ### Power Unit Setting
 
 You can find the connector on the bottom side of the robot.
