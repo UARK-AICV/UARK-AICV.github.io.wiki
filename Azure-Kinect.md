@@ -43,9 +43,10 @@ sudo k4aviewer
 ## Linux Device Setup
 To use Azure Kinect without sudo, you'll need to set up a udev rule. You can follow this [page](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/blob/develop/docs/usage.md#linux-device-setup) or do this by running the following command:
 
+**DO NOT COPY _github.com_ link**
 ```bash
 sudo mkdir -p '/etc/udev/rules.d/'
-# **DO NOT COPY _github.com_ link**
+
 wget -P '/etc/udev/rules.d/' https://raw.githubusercontent.com/microsoft/Azure-Kinect-Sensor-SDK/develop/scripts/99-k4a.rules
 ```
 
