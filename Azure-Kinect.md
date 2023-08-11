@@ -47,7 +47,7 @@ To use Azure Kinect without sudo, you'll need to set up a udev rule. You can fol
 sudo mkdir -p '/etc/udev/rules.d/'
 wget -P '/etc/udev/rules.d/' https://raw.githubusercontent.com/microsoft/Azure-Kinect-Sensor-SDK/develop/scripts/99-k4a.rules
 ```
-**DO NOT COPY github.com link**
+**DO NOT COPY _github.com_ link**
 
 Then, **reattach** Azure Kinect devices if attached during this process.
 
