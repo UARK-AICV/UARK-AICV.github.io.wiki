@@ -11,6 +11,7 @@ sudo snap connect openups:raw-usb
 ```
 
 ## Configuration
+Connect the board to the PC via a mini-USB cable.
 
 
 ## Reference
