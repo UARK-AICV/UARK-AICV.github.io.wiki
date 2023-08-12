@@ -108,6 +108,6 @@ Now, you can build a ROS1 package by using `catkin build` command.
 ## Use Case
 There are some use case. You can find the detail the following links.
 
-[]: [Realsense T265](/Azure-Kinect)
+[]: [Realsense T265](../Azure-Kinect)
 
-[]: [Azure Kinect](/Azure-Kinect)
+[]: [Azure Kinect](../T265)
