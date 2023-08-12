@@ -1,9 +1,33 @@
-# Set up Azure Kinect on Ubuntu 20.04 and use it on Python
+# Set up Azure Kinect on Ubuntu 20.04 <!-- omit in toc -->
 
-## Configure Microsoft's Package Repository
+- [Install Azure Kinect SDK on Ubuntu 20.04](#install-azure-kinect-sdk-on-ubuntu-2004)
+  - [Configure Microsoft's Package Repository](#configure-microsofts-package-repository)
+  - [Install Azure Kinect SDK](#install-azure-kinect-sdk)
+    - [Install Azure Kinect SDK (Option 1)](#install-azure-kinect-sdk-option-1)
+    - [Install Azure Kinect SDK (Option 2)](#install-azure-kinect-sdk-option-2)
+  - [Test Azure Kinect SDK](#test-azure-kinect-sdk)
+  - [Linux Device Setup](#linux-device-setup)
+- [Use Azure Kinect in ROS](#use-azure-kinect-in-ros)
+  - [Install pyKinectAzure](#install-pykinectazure)
+  - [Test pyKinectAzure](#test-pykinectazure)
+- [Use Azure Kinect in ROS](#use-azure-kinect-in-ros-1)
+
+
+
+
+## Install Azure Kinect SDK on Ubuntu 20.04
+
+<details open>
+
+<!-- <summary><span style="font-size: 1.5em;">Installation</span></summary> -->
+
+### Configure Microsoft's Package Repository
+
 First, you'll need to configure Microsoft's Package Repository, following the instructions [here](https://learn.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software).
 
-## Install Azure Kinect SDK (Option 1)
+### Install Azure Kinect SDK
+
+#### Install Azure Kinect SDK (Option 1)
 Next, you'll need to install the Azure Kinect SDK. You can do this by running the following commands:
 
 ```bash
@@ -12,12 +36,12 @@ sudo apt install libk4a1.4-dev
 ```
 If the above commands **fail**, you may follow the below steps to install the SDK.
 
-## Install Azure Kinect SDK (Option 2)
+#### Install Azure Kinect SDK (Option 2)
 
 Refer to [issue:1263](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/1263#issuecomment-710698591)
 Even though OS is for Ubuntu 18.04, it works for Ubuntu 20.04 as well.
 
-Make sure to check the version[^1] of Azure Kinect SDK and Body Tracking SDK. 
+Make sure to check the version[^1] of Azure Kinect SDK and Body Tracking SDK.
 You can check an option of libk4abt<major>.<minor>-dev versions [here](https://learn.microsoft.com/en-us/azure/kinect-dk/body-sdk-download)
 And also libk4a<major>.<minor>-dev [here](https://learn.microsoft.com/en-us/azure/kinect-dk/sensor-sdk-download).
 
@@ -32,15 +56,15 @@ $ sudo apt install libk4a{$k4aVERSION}-dev
 # $ sudo apt install libk4abt{$BodyTranckVERSION}-dev # you may not need this
 $ sudo apt install k4a-tools=$k4aVERSION
 ```
+[^1]: My version is 1.4.1 and 1.1 for SDK and Body Tracking SDK respectively.
 
 
-
-### Tesk Azure Kinect SDK
+### Test Azure Kinect SDK
 ```bash
 sudo k4aviewer
 ```
 
-## Linux Device Setup
+### Linux Device Setup
 To use Azure Kinect without sudo, you'll need to set up a udev rule. You can follow this [page](https://github.com/microsoft/Azure-Kinect-Sensor-SDK/blob/develop/docs/usage.md#linux-device-setup) or do this by running the following command:
 
 **DO NOT COPY** _github.com_ link. USE **raw.githubusercontent.com**
@@ -58,7 +82,16 @@ Hopefully, you should be able to run the following command without sudo:
 k4aviewer
 ```
 
-## Install [pyKinectAzure](https://github.com/ibaiGorordo/pyKinectAzure)
+</details>
+
+
+## Use Azure Kinect in ROS
+
+<details open>
+
+<!-- <summary><span style="font-size: 1.5em;">Use in Python</span></summary> -->
+
+### Install [pyKinectAzure](https://github.com/ibaiGorordo/pyKinectAzure)
 
 This is a Python wrapper for Azure Kinect SDK. You should be able to just follow the instructions on the GitHub page, but I'll repeat them here for convenience.
 
@@ -85,7 +118,20 @@ pip install -e .
 python exsamples/exampleColorImage.py
 ```
 
+</details>
+
+## Use Azure Kinect in ROS
+
+
+<details open>
+
+<!-- <summary><span style="font-size: 1.5em;">Use in ROS</span></summary> -->
+
+Writing...
+
+</details>
+
 ---
-[^1]: My version is 1.4.1 and 1.1 for SDK and Body Tracking SDK respectively.
+
 
 If you have any questions or find errors, please let me know. Thanks.
