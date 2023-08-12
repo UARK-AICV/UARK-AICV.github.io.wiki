@@ -108,6 +108,6 @@ Now, you can build a ROS1 package by using `catkin build` command.
 ## Use Case
 There are some use case. You can find the detail the following links.
 
-[]: [Realsense T265](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/T265#setup-ros-with-t265)
+[x]: [Realsense T265](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/T265#setup-ros-with-t265)
 
-[]: [Azure Kinect](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Azure-Kinect#use-azure-kinect-in-ros)
+[x]: [Azure Kinect](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Azure-Kinect#use-azure-kinect-in-ros)
