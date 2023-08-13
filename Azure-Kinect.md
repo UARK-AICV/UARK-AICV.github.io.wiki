@@ -128,7 +128,7 @@ python exsamples/exampleColorImage.py
 <!-- <summary><span style="font-size: 1.5em;">Use in ROS</span></summary> -->
 
 Writing...
-
+rosrun tf2_ros static_transform_publisher 1 0 0 0 0 0 rgb_camera_link map
 </details>
 
 ---
