@@ -11,6 +11,5 @@ Burn the image to the micro SD card with `rpi-imager` that can be found [here](h
 sudo raspi-config
 
 # > select (Advanced Options) > select (Network Config) > select (Network Manager)
- 
 ```
 
