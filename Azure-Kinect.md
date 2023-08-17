@@ -46,15 +46,15 @@ You can check an option of libk4abt<major>.<minor>-dev versions [here](https://l
 And also libk4a<major>.<minor>-dev [here](https://learn.microsoft.com/en-us/azure/kinect-dk/sensor-sdk-download).
 
 ```bash
-$k4aVERSION=1.4.1
-$ curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
-$ sudo apt-add-repository https://packages.microsoft.com/ubuntu/18.04/prod
-$ curl -sSL https://packages.microsoft.com/config/ubuntu/18.04/prod.list | sudo tee /etc/apt/sources.list.d/microsoft-prod.list
-$ curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
-$ sudo apt-get update
-$ sudo apt install libk4a{$k4aVERSION}-dev
-# $ sudo apt install libk4abt{$BodyTranckVERSION}-dev # you may not need this
-$ sudo apt install k4a-tools=$k4aVERSION
+k4aVERSION=1.4
+curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+sudo apt-add-repository https://packages.microsoft.com/ubuntu/18.04/prod
+curl -sSL https://packages.microsoft.com/config/ubuntu/18.04/prod.list | sudo tee /etc/apt/sources.list.d/microsoft-prod.list
+curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt install libk4a{$k4aVERSION}-dev
+# sudo apt install libk4abt${BodyTranckVERSION}-dev # you may not need this
+sudo apt install k4a-tools=$k4aVERSION
 ```
 [^1]: My version is 1.4.1 and 1.1 for SDK and Body Tracking SDK respectively.
 
