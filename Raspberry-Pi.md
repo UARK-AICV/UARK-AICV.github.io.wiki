@@ -7,5 +7,10 @@ Burn the image to the micro SD card with `rpi-imager` that can be found [here](h
 <img src="https://github.com/UARK-AICV/UARK-AICV.github.io/assets/39104615/797555ac-36ce-4ed1-8ae9-573125e8bb53" alt="gpoi pin drawing" width="800"/>
 
 
-## Setting up a Bridged Wireless Access Point
+```bash
+sudo raspi-config
+
+# > select (Advanced Options) > select (Network Config) > select (Network Manager)
+ 
+```
 
