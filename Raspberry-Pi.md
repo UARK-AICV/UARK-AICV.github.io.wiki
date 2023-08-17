@@ -13,3 +13,7 @@ sudo raspi-config
 # > select (Advanced Options) > select (Network Config) > select (Network Manager)
 ```
 
+## Kobuki
+```
+sudo apt install cmake -y
+```
