@@ -36,5 +36,6 @@ This is probably a bug from CUDA Toolkit runfile.
 * When another user install CUDA Toolkit with sudo, there is no problem because sudo helps override the file.
 * When the machine is reboot, the file is automatically removed, if another user afterwards, there is also no problem.
 * When another user install CUDA Toolkit without sudo, an error of `Log file not open. Segmentation fault (core dumped)` will prompt.
- **Solution**: You need to remove the logfile by yourself because only you are allowed to do that (except sudoers):
+
+**Solution**: You need to remove the logfile by yourself because only you are allowed to do that (except sudoers):
 ```rm /tmp/cuda-installer.log```
