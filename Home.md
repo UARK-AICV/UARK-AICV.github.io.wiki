@@ -4,7 +4,7 @@ If you are new, please refer to [Getting-Started](https://github.com/UARK-AICV/U
 
 If you are a senior member who is trying to set up a new server, please refer to [Server-setup](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Server-setup)
 
-If you prefer [conda](https://conda.io/miniconda.html) and only need to install CUDA Toolkit with your desired version to start your workflow, please refer to this [CUDA Toolkit local installation](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/Server-setup) (no sudo needed).
+If you prefer [conda](https://conda.io/miniconda.html) and only need to install CUDA Toolkit with your desired version to start your workflow, please refer to this [CUDA Toolkit local installation](https://github.com/UARK-AICV/UARK-AICV.github.io/wiki/CUDA) (no sudo needed).
 
 ## Recent Updates
 **Aug 9, 2023 (Kashu)**
