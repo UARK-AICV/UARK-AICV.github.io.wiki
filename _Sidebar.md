@@ -8,6 +8,7 @@
 - [tutorial/setup](Getting-Started)
 - [Singularity](Getting-Started#preparing-docker-image-on-local-machine)
 - [storage](Storage)
+- [CUDA local installation](CUDA)
 
 ## Cameras
 
