@@ -85,7 +85,7 @@ k4aviewer
 </details>
 
 
-## Use Azure Kinect in ROS
+## Use Azure Kinect in Python
 
 <details open>
 
