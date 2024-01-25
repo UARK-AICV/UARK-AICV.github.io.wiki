@@ -18,7 +18,8 @@
 ## Robots
 
 - [Kobuki](Kobuki)
-- [UR5](UR5)
+- [Baxter](Baxter)
+- [UR10](UR10)
 - [Go1](Okayu)
 
 ## ROS1
