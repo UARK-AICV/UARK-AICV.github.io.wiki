@@ -19,7 +19,7 @@
 
 - [Kobuki](Kobuki)
 - [Baxter](Baxter)
-- [UR10](UR10)
+- [UR10 (CB3)](UR10)
 - [Go1](Okayu)
 
 ## ROS1
