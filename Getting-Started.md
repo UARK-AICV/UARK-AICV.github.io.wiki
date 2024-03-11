@@ -45,7 +45,7 @@ Create a `Dockerfile` for your project. Below is an example.
 ```Dockerfile
 # Specify the base image: you can explore docker hub.
 # For pytorch: https://hub.docker.com/r/pytorch/pytorch/tags
-FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-devel
+FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-runtime
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=US/Pacific
@@ -133,6 +133,8 @@ WORKDIR /workspace
 ```
 </details>
 
+You can refer to the commands below:
+
 | description                         | command       | example                                |
 |-------------------------------------|---------------|----------------------------------------|
 | Base image                          | FROM          | FROM name/web:ver1.0                   |
@@ -156,7 +158,20 @@ Create a new container of an image, and execute it to verify it works.
 docker run -it -v $PWD:/share --rm --name $CONTAINER_NAME $REGISTRY_UNAME/$IMAGE_NAME:$TAG
 ```
 
-### 3. Register the image on DockerHub
+### 3. Sharing Docker Image
+You can save and load the docker image locally:
+```bash
+docker save image_name | gzip > output.tar.gz
+```
+
+`output.tar.gz` will be generated, which can be used to load on the other machine.
+
+```bash
+docker load < output.tar.gz
+```
+
+
+### 4. Register the image on DockerHub
 
 [Docker Hub](https://hub.docker.com/) is a service provided by Docker for finding and sharing container images. 
 
@@ -166,7 +181,7 @@ docker login && docker push $REGISTRY_UNAME/$IMAGE_NAME
 ```
 
 
-### 4. Managing Docker Images
+### 5. Managing Docker Images
 You can list all the images in your local machine by:
 ```bash
 docker images
