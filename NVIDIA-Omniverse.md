@@ -37,7 +37,9 @@ Omniverse Nucleus serves as the database for downloading robot assets from NVIDI
 You will be prompted to set a data path and create an administrator account. This account information may differ from your NVIDIA account and is specifically used for NUCLEUS access.
 
 > Confirm your installation at [http://localhost:34080/](http://localhost:34080/nucleus://localhost/).  If you find a NVIDIA directory at [localhost/NVIDIA/](http://localhost:34080/omniverse://localhost/NVIDIA/), your installation has been successful.
-> ![nucleus_create_account](https://github.com/UARK-AICV/UARK-AICV.github.io/assets/82101753/30b6072a-6fbd-42c1-9870-3f6ce91f84b9)
+> 
+> ![image](https://github.com/UARK-AICV/UARK-AICV.github.io/assets/82101753/a926dbde-cb62-4a72-b646-e6872fa851fa)
+
 
 ---
 
