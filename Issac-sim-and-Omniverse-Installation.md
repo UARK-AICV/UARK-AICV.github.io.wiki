@@ -2,7 +2,7 @@
 
 If you're planning to install **Isaac Sim**, you've come to the **right** place!
 
-**Note:** NVIDIA often updates their package names, application names, and the GPI. If you encounter any difficulties following this guide, it may be time to update this document. Feel free to make any necessary changes.
+**Note:** NVIDIA often updates their package names, application names, and the GUI. If you encounter any difficulties following this guide, it may be time to update this document. Feel free to make any necessary changes.
 
 - Prior Knowledge about NVIDIA Omniverse
 
