@@ -41,13 +41,14 @@ You will be prompted to set a data path and create an administrator account. Thi
 > ![image](https://github.com/UARK-AICV/UARK-AICV.github.io/assets/82101753/a926dbde-cb62-4a72-b646-e6872fa851fa)
 ---
 
-# 1. Install Isaac sim from Omniverse launcher
+## 1. Install Isaac sim from Omniverse launcher
 To install it, open the Omniverse Launcher and click on **`EXCHANGE`** at the top bar. Search for 'sim' and proceed with the installation.
 
 > Note: If you aim to replicate previous work, it is strongly recommended to use the same version of Isaac Sim that was used in that work.
 
-# 2. Install Isaac sim with docker
+## 2. Install Isaac sim with docker
 Be aware of the limitations when using Isaac Sim with Docker. To my knowledge, its primary constraint is related to running programs that require visualization. If you have insights or advice on this matter, please feel free to reach out to me at thanyu@uark.edu.
 
-WIP
 WIP Taisei
+
+## Reference:
