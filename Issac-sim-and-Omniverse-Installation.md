@@ -1,4 +1,4 @@
-# Issac Sim/Omniverse Install
+# Issac sim/Omniverse Install
 
 If you're planning to install **Isaac Sim**, you've come to the **right** place!
 
