@@ -6,7 +6,7 @@ If you're planning to install **Isaac Sim**, you've come to the **right** place!
 
 - Prior Knowledge about NVIDIA Omniverse
 
-    Omniverse is a platform designed for real-time collaboration across multiple GPUs. There are t~~oo many~~ sooooo many things we can do. It is very important and useful to comprehend an interactions of each components.  For Isaac Sim, we utilize Omniverse (of course), Nucleus, Cache, and Isaac Sim itself.
+    Omniverse is a platform designed for real-time collaboration across multiple GPUs. There are ~~too many~~ sooooo many things we can do. It is very important and useful to comprehend an interactions of each components.  For Isaac Sim, we utilize Omniverse (of course), Nucleus, Cache, and Isaac Sim itself.
 
     Nucleus serves as the collaboration database. It enables multiple users to connect across various applications simultaneously (note: the enterprise version is required for two or more collaborators).
 
@@ -39,8 +39,15 @@ You will be prompted to set a data path and create an administrator account. Thi
 > Confirm your installation at [http://localhost:34080/](http://localhost:34080/nucleus://localhost/).  If you find a NVIDIA directory at [localhost/NVIDIA/](http://localhost:34080/omniverse://localhost/NVIDIA/), your installation has been successful.
 > 
 > ![image](https://github.com/UARK-AICV/UARK-AICV.github.io/assets/82101753/a926dbde-cb62-4a72-b646-e6872fa851fa)
-
-
 ---
 
+# 1. Install Isaac sim from Omniverse launcher
+To install it, open the Omniverse Launcher and click on **`EXCHANGE`** at the top bar. Search for 'sim' and proceed with the installation.
+
+> Note: If you aim to replicate previous work, it is strongly recommended to use the same version of Isaac Sim that was used in that work.
+
+# 2. Install Isaac sim with docker
+Be aware of the limitations when using Isaac Sim with Docker. To my knowledge, its primary constraint is related to running programs that require visualization. If you have insights or advice on this matter, please feel free to reach out to me at thanyu@uark.edu.
+
+WIP
 WIP Taisei
