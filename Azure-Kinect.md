@@ -25,6 +25,16 @@
 
 First, you'll need to configure Microsoft's Package Repository, following the instructions [here](https://learn.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software).
 
+```bash
+curl https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+```
+
+Modify `/etc/apt/sources.list` (`sudo` required). At the bottom of the file, add:
+```bash
+deb [arch=amd64] https://packages.microsoft.com/ubuntu/18.04/prod bionic main
+# deb-src [arch=amd64] https://packages.microsoft.com/ubuntu/18.04/prod bionic main
+```
+
 ### Install Azure Kinect SDK
 
 #### Install Azure Kinect SDK (Option 1)
