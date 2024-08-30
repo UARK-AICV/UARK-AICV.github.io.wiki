@@ -143,5 +143,112 @@ rosrun tf2_ros static_transform_publisher 1 0 0 0 0 0 rgb_camera_link map
 
 ---
 
+## Docker
+<details>
+<summary>Click to view the example of Dockerfile</summary>
 
+```Dockerfile
+# Stage 1: Build stage
+FROM ubuntu:20.04 as azurekinect_base
+
+# Install necessary dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    gnupg2 \
+    lsb-release \
+    software-properties-common
+
+# Add Microsoft's package repository and install the Azure Kinect SDK
+RUN wget -qO - https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
+    add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/ubuntu/18.04/prod bionic main"
+
+RUN apt-get update
+
+# Set noninteractive frontend and accept EULA
+RUN DEBIAN_FRONTEND=noninteractive ACCEPT_EULA=Y apt-get install -y \
+    k4a-tools \
+    libk4a1.4 \
+    libk4a1.4-dev
+
+# Copy the necessary runtime libraries to a temporary location
+RUN mkdir /kinect-runtime && \
+    cp -avL /usr/lib/x86_64-linux-gnu/libk4a.so /kinect-runtime/ && \
+    cp -av /usr/lib/x86_64-linux-gnu/libk4a1.4/ /kinect-runtime/ && \
+    cp -avL /usr/lib/x86_64-linux-gnu/libk4arecord.so /kinect-runtime/ && \
+    ldd /usr/lib/x86_64-linux-gnu/libk4a.so | grep "=>" | awk '{print $3}' | xargs -I '{}' cp -v '{}' /kinect-runtime/ && \
+    ldd /usr/bin/k4aviewer | grep "=>" | awk '{print $3}' | xargs -I '{}' cp -v '{}' /kinect-runtime/
+
+# Stage 2: Final stage
+FROM ubuntu:20.04
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
+libusb-1.0-0 \
+libsoundio1 \
+libgl1-mesa-glx
+
+# Copy necessary Kinect runtime libraries from the build stage
+COPY --from=azurekinect_base /kinect-runtime/ /usr/lib/x86_64-linux-gnu/
+COPY --from=azurekinect_base /usr/bin/k4aviewer /usr/bin/
+
+# Set the environment variable to specify the library path
+ENV LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+
+# Set the entry point for your application or container
+ENTRYPOINT ["/bin/bash"]
+
+
+```
+</details>
+
+You can pre-build the base image using the following command:
+`docker build --target AzureKinect_BASE -t azurekinect_base:latest -f AzureKinect.Dockerfile .`
+In the final stage of the build, you need to include these commands:
+```
+# Copy necessary Kinect runtime libraries from the build stage
+COPY --from=builder /kinect-runtime/ /usr/lib/x86_64-linux-gnu/
+COPY --from=builder /usr/bin/k4aviewer /usr/bin/
+```
+and install the required dependencies:
+```bash
+RUN apt-get update && apt-get install -y \
+    libusb-1.0-0 \
+    libsoundio1 \
+    libgl1-mesa-glx
+```
+<details>
+<summary>Some additional dependencies may be necessary for full functionality.</summary>
+
+```Dockerfile
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
+    libusb-1.0-0 \
+    libglx-mesa0 \
+    libgl1-mesa-dri \
+    libgl1-mesa-glx \
+    mesa-utils \
+    libsoundio1 \
+    libgl1 \
+    libjack0 \
+    libpulse0 \
+    libasound2 \
+    libudev1 \
+    libdbus-1-3 \
+    libsystemd0 \
+    libwrap0 \
+    libsndfile1 \
+    libasyncns0 \
+    libapparmor1 \
+    libbsd0 \
+    liblzma5 \
+    liblz4-1 \
+    libgcrypt20 \
+    libflac8 \
+    libogg0 \
+    libvorbis0a \
+    libvorbisenc2 \
+    libgpg-error0
+```
+</details>
 If you have any questions or find errors, please let me know. Thanks.
