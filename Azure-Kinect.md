@@ -203,7 +203,7 @@ ENTRYPOINT ["/bin/bash"]
 </details>
 
 You can pre-build the base image using the following command:
-`docker build --target AzureKinect_BASE -t azurekinect_base:latest -f AzureKinect.Dockerfile .`
+`docker build --target azurekinect_base -t azurekinect_base:latest -f AzureKinect.Dockerfile .`
 In the final stage of the build, you need to include these commands:
 ```
 # Copy necessary Kinect runtime libraries from the build stage
