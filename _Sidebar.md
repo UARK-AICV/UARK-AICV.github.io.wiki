@@ -20,6 +20,7 @@
 - [Kobuki](Kobuki)
 - [Baxter](Baxter)
 - [UR10 (CB3)](UR10)
+- [Robotiq Gripper 2F-85](Robotiq-Gripper)
 - [Go1](Okayu)
 
 ## ROS1
