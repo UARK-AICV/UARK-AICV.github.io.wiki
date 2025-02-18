@@ -94,6 +94,18 @@ k4aviewer
 
 </details>
 
+## Connecting Multiple Azure kinect devices
+If you see `LIBUSB_ERROR_IO` or `errno=12` when using multiple Azure Kinect devices, it likely means the USB buffer is too small. This can cause failures in data transfer, especially when handling depth streams. To fix this, increase the USB buffer size and ensure enough memory for stable communication.
+
+```bash
+sudo vim /etc/default/grub
+# Change line
+# - GRUB_CMDLINE_LINUX_DEFAULT="quiet splash
+# + GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=64"
+sudo update-grub
+sudo reboot
+```
+
 
 ## Use Azure Kinect in Python
 
